@@ -1,47 +1,37 @@
 using Microsoft.AspNetCore.Mvc;
+using uppfinnaren.web.Data;
 using uppfinnaren.web.Models;
 
 namespace uppfinnaren.web.Controllers;
 
 public class GalleryController : Controller
 {
-    public IActionResult Index()
-    {
-        var inventions = new List<Invention>
-        {
-            new Invention
-            {
-                Id = 1,
-                Title = "Självbalanserande Smörkniv i Björk",
-                Category = "Kök & Frukost",
-                ShortDescription = "Träkniv med viktad skaftände som aldrig rullar ner i smöret.",
-                Material = "Masurbjörk och mässingsvikt",
-                PriceSek = 349,
-                IsAvailable = true
-            },
-            new Invention
-            {
-                Id = 2,
-                Title = "Kugghjuls-Bokstöd 'Snurr'",
-                Category = "Bokhylla",
-                ShortDescription = "Två samverkande träkugghjul som flyttar båda bokstöden jämnt.",
-                Material = "Ek och bok",
-                PriceSek = 690,
-                IsAvailable = true
-            },
-            new Invention
-            {
-                Id = 3,
-                Title = "Hemlig Låda med Träpinne-Lås",
-                Category = "Kuriosa",
-                ShortDescription = "Skåp utan synligt handtag som öppnas med en magnetisk trästav.",
-                Material = "Valnöt och björk",
-                PriceSek = 850,
-                IsAvailable = true
-            }
-        };
+    private readonly InventionCatalogService _catalog;
 
+    public GalleryController(InventionCatalogService catalog)
+    {
+        _catalog = catalog;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        ViewBag.Categories = await _catalog.GetCategoriesAsync();
+        ViewBag.ActiveCategory = "Alla";
+        var inventions = await _catalog.GetAllAsync();
         return View(inventions);
+    }
+
+    public async Task<IActionResult> Category(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        ViewBag.Categories = await _catalog.GetCategoriesAsync();
+        ViewBag.ActiveCategory = name;
+        var inventions = await _catalog.GetByCategoryAsync(name);
+        return View("Index", inventions);
     }
 
     public IActionResult Contact()

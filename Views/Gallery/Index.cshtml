@@ -1,11 +1,12 @@
-@model List<uppfinnaren.web.Models.Invention>
+@model IEnumerable<uppfinnaren.web.Models.Invention>
 
 @{
-    ViewData["Title"] = "Digitalt galleri";
+    var activeCategory = ViewBag.ActiveCategory as string ?? "Alla";
+    ViewData["Title"] = $"Galleri – {activeCategory}";
 }
 
-<h1>Uppfinnarens galleri</h1>
-<p>Utforska handgjorda träalster och mekaniska finurligheter.</p>
+<h1>Uppfinnarens galleri: @activeCategory</h1>
+<p>Visar @Model.Count() alster hämtade från Entity Framework InMemory.</p>
 
 <div class="row row-cols-1 row-cols-md-3 g-4">
     @foreach (var item in Model)
