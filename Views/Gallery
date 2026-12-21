@@ -1,0 +1,28 @@
+@model List<uppfinnaren.web.Models.Invention>
+
+@{
+    ViewData["Title"] = "Digitalt galleri";
+}
+
+<h1>Uppfinnarens galleri</h1>
+<p>Utforska handgjorda träalster och mekaniska finurligheter.</p>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <span class="badge bg-secondary mb-2">@item.Category</span>
+                    <h2 class="h5 card-title">@item.Title</h2>
+                    <p class="card-text">@item.ShortDescription</p>
+                    <p class="small text-muted">Material: @item.Material</p>
+                    <p class="fw-bold">@item.PriceSek kr</p>
+                </div>
+                <div class="card-footer">
+                    <span class="text-muted">@(item.IsAvailable ? "Tillgänglig" : "Slutsåld")</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>

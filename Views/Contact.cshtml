@@ -1,0 +1,25 @@
+@model uppfinnaren.web.Models.InventorContact
+
+@{
+    ViewData["Title"] = "Kontakt";
+}
+
+<h1>Kontaktuppgifter</h1>
+<p>Här hittar du uppgifter till <strong>@Model.WorkshopName</strong>.</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Uppfinnare</dt>
+    <dd class="col-sm-9">@Model.InventorName</dd>
+
+    <dt class="col-sm-3">E-post</dt>
+    <dd class="col-sm-9"><a href="mailto:@Model.Email">@Model.Email</a></dd>
+
+    <dt class="col-sm-3">Telefon</dt>
+    <dd class="col-sm-9">@Model.Phone</dd>
+
+    <dt class="col-sm-3">Besöksadress</dt>
+    <dd class="col-sm-9">@Model.StreetAddress, @Model.PostalCodeAndCity</dd>
+
+    <dt class="col-sm-3">Verkstad</dt>
+    <dd class="col-sm-9">@Model.OpeningHoursNote</dd>
+</dl>
